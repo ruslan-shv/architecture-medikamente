@@ -103,3 +103,61 @@ OneTrust обеспечивает автоматическую классифи�
 - Составить регламенты
 - Настроить мониторинг
 
+---
+
+## 4. Диаграммы потоков данных (DFD) - состояние To-Be
+
+### 4.1. Запись пациента на приём (To-Be)
+
+```mermaid
+flowchart LR
+    Patient([Пациент])
+    Admin([Сотрудник ресепшена])
+
+    subgraph SecurityLayer [Слой безопасности]
+        IAM[Keycloak\nRBAC: роль Reception]
+        Audit[Аудит-лог]
+    end
+
+    subgraph Storage [Защищённое хранилище]
+        DB_Patients[(БД Пациентов\nPostgreSQL + шифрование\nТег: PII)]
+        DB_Appointments[(БД Записей\nPostgreSQL + шифрование\nТег: PII)]
+    end
+
+    Patient -- "ПДн по HTTPS" --> Admin
+    Admin -- "Аутентификация" --> IAM
+    IAM -- "роль=Reception" --> DB_Patients
+    Admin -- "Создание записи" --> DB_Appointments
+    DB_Patients --> Audit
+    DB_Appointments --> Audit
+```
+
+### 4.2. Оплата медицинских услуг (To-Be)
+
+```mermaid
+flowchart LR
+    Patient([Пациент])
+    Cassier([Кассир])
+
+    subgraph SecurityLayer [Слой безопасности]
+        IAM[Keycloak\nRBAC: роль Cashier]
+        Audit[Аудит-лог]
+    end
+
+    subgraph Storage [Защищённые системы]
+        PaymentGW[(Платёжный шлюз\nТег: FINANCIAL)]
+        DB_Payments[(БД Платежей\nPostgreSQL + шифрование\nТег: FINANCIAL)]
+        Buh1C[(1С Бухгалтерия)]
+    end
+
+    PaymentSystem([Внешняя платёжная система])
+
+    Patient -- "Оплата" --> Cassier
+    Cassier -- "Аутентификация" --> IAM
+    IAM -- "роль=Cashier" --> PaymentGW
+    PaymentGW -- "HTTPS" --> PaymentSystem
+    PaymentGW -- "Данные транзакции" --> DB_Payments
+    DB_Payments -- "Синхронизация" --> Buh1C
+    DB_Payments --> Audit
+```
+
