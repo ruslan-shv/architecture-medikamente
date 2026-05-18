@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" agent="draw.io">
+  <diagram name="Диаграмма Исикавы" id="ishikawa-migration">
+    <mxGraphModel dx="1984" dy="1160" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="main-arrow" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=3;endFill=1;strokeColor=#333333;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="440" as="sourcePoint" />
+            <mxPoint x="1330" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="problem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;align=center;" value="Узкие места&lt;br&gt;при миграции" vertex="1">
+          <mxGeometry height="100" width="220" x="1330" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="cat1-arrow" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=2;endFill=1;strokeColor=#1061B0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="150" as="sourcePoint" />
+            <mxPoint x="570" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cat1-label" parent="1" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;align=center;" value="Инфраструктура" vertex="1">
+          <mxGeometry height="40" width="170" x="300" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cat1-p1" parent="1" style="text;html=1;fontSize=11;align=left;" value="Единственный физический сервер" vertex="1">
+          <mxGeometry height="30" width="220" x="230" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cat1-p2" parent="1" style="text;html=1;fontSize=11;align=left;" value="Нет среды для Kubernetes" vertex="1">
+          <mxGeometry height="30" width="200" x="285" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cat1-p3" parent="1" style="text;html=1;fontSize=11;align=left;" value="Нет резервирования и бэкапов" vertex="1">
+          <mxGeometry height="30" width="210" x="285" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cat1-p4" parent="1" style="text;html=1;fontSize=11;align=left;" value="Отсутствие сетевой сегментации" vertex="1">
+          <mxGeometry height="30" width="220" x="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2-arrow" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=2;endFill=1;strokeColor=#1061B0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="150" as="sourcePoint" />
+            <mxPoint x="870" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cat2-label" parent="1" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;align=center;" value="Программное обеспечение" vertex="1">
+          <mxGeometry height="40" width="220" x="660" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2-p1" parent="1" style="text;html=1;fontSize=11;align=left;" value="1С в файловом режиме" vertex="1">
+          <mxGeometry height="30" width="200" x="780" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2-p2" parent="1" style="text;html=1;fontSize=11;align=left;" value="Данные в Excel, PDF, JPG" vertex="1">
+          <mxGeometry height="30" width="200" x="800" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2-p3" parent="1" style="text;html=1;fontSize=11;align=left;" value="Нет API у существующих систем" vertex="1">
+          <mxGeometry height="30" width="210" x="820" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2-p4" parent="1" style="text;html=1;fontSize=11;align=left;" value="Миграция данных из разных форматов" vertex="1">
+          <mxGeometry height="30" width="240" x="820" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cat4-arrow" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=2;endFill=1;strokeColor=#1061B0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="750" as="sourcePoint" />
+            <mxPoint x="570" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cat4-label" parent="1" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;align=center;" value="Персонал" vertex="1">
+          <mxGeometry height="40" width="170" x="320" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="cat4-p2" parent="1" style="text;html=1;fontSize=11;align=left;" value="Нет опыта микросервисной разработки" vertex="1">
+          <mxGeometry height="30" width="250" x="265" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="cat4-p3" parent="1" style="text;html=1;fontSize=11;align=left;" value="Сопротивление изменениям у персонала" vertex="1">
+          <mxGeometry height="30" width="260" x="275" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="cat4-p4" parent="1" style="text;html=1;fontSize=11;align=left;" value="Необходимость обучения сотрудников" vertex="1">
+          <mxGeometry height="30" width="250" x="300" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="cat5-arrow" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=2;endFill=1;strokeColor=#1061B0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="750" as="sourcePoint" />
+            <mxPoint x="1070" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cat5-label" parent="1" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;align=center;" value="Процессы" vertex="1">
+          <mxGeometry height="40" width="170" x="940" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="cat5-p1" parent="1" style="text;html=1;fontSize=11;align=left;" value="Ручная обработка данных" vertex="1">
+          <mxGeometry height="30" width="200" x="1040" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cat5-p2" parent="1" style="text;html=1;fontSize=11;align=left;" value="Двойной учёт (Excel + 1С)" vertex="1">
+          <mxGeometry height="30" width="200" x="1040" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="cat5-p3" parent="1" style="text;html=1;fontSize=11;align=left;" value="Нет CI/CD и DevOps-практик" vertex="1">
+          <mxGeometry height="30" width="210" x="1050" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cat5-p4" parent="1" style="text;html=1;fontSize=11;align=left;" value="Нет плана отката при сбоях" vertex="1">
+          <mxGeometry height="30" width="210" x="1050" y="590" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
